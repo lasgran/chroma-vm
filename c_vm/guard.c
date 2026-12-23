@@ -145,6 +145,7 @@ int guard_classify(const char *cmd, const js_val *argv, const cmd_policy *cp,
                     if (eq) DENY(tok);
                     for (j = 1; tok[j]; j++) {
                         char f[2];
+                        if ((unsigned char)tok[j] >= 128) DENY(tok);
                         f[0] = '-'; f[1] = tok[j];
                         if (!has_allowed || !list_has(cp->allowed_flags, cp->n_allowed_flags, f, 2)) DENY(tok);
                     }

@@ -270,13 +270,19 @@ Python (`chroma_lang/`) and C99 (`c_vm/`, new twin files `chroma_lang/guard.py` 
 - The signed targets are written to the `exec_log` entry (`approved_targets`) and passed to the exec handler, so a future executor can re-check them when it acts. The expected hash comes from the token, never from a host callback.
 
 ### Item 6 — Action limit
-- Per program execution, across `HOP`: `rm` is limited to 1 unless `max_actions.rm` says otherwise; other commands are limited only if `max_actions` lists them. Over the limit: `ERR_EXEC_ACTION_LIMIT`.
-- The counter lives in the signed frame body as `actions` (written only when non-empty; keys bare names, values 1..1000000, otherwise `FRAME_BAD_ACTIONS`) and is restored on `thaw`.
+- Per program execution, across `HOP`: `rm` is limited to 1 unless the receiving node's local `max_actions.rm` says otherwise; other commands are limited only if local `max_actions` lists them. Over the limit: `ERR_EXEC_ACTION_LIMIT`.
+- Only the accumulated counter `actions` lives in the signed frame body (written only when non-empty; keys bare names, values 1..1000000, otherwise `FRAME_BAD_ACTIONS`) and is restored on `thaw`. The limit `max_actions` is **local policy only** and does not travel inside the frame, so a sender cannot raise or override the destination's cap.
+
+### State hash projection (`state_sha256`)
+- `state_sha256` is the SHA-256 of canonical JSON over the 6-field execution projection: `program_id`, `bytecode_sha256`, `pc`, `boil_remaining`, `stack`, and `regs`.
+- It intentionally excludes frame/host metadata (`actions`, `hop_count`, `source_node`, `target_node`, `frame_id`, timestamps, signatures, and local policy). Those fields are covered by the frame's `content_sha256` + Ed25519 `node_sig` and checked separately at `thaw` and `EXEC`.
 
 ### Items 7 and 8 — RT-02 / RT-10: flag table and path positionals inside the scope
 - Built-in read-only commands have a fixed table of allowed short flags and value-taking flags (`guard.py`/`guard.c`). A flag not in the table, any long `--flag`, or a bad value is `ERR_EXEC_FLAG_DENIED`. `grep -R`, `ls -L`, `sha256sum -c` are refused this way. `rm` accepts no flags at all (no policy can add `-r`/`-f`).
 - Commands outside the table accept only flags listed in `allowed_flags`.
+- Short flags (`-x`, including combined short flags on custom commands) are strictly ASCII (`< 0x80`). Any short flag containing a non-ASCII character or byte is refused with `ERR_EXEC_FLAG_DENIED` in both Python and C99 (long `--...` flags are matched as full UTF-8 strings against `allowed_flags`).
 - Every positional declared as a path (by position, `arg_kinds`; built-ins only tighten) is always resolved against the capability's absolute `fs_scope` root, existing or not, and rewritten to its canonical absolute path; outside or ambiguous -> `ERR_FS_SCOPE_VIOLATION`. `--opt=value` values of allowed flags are handled the same way. `-` means stdin except for `rm` and `ls`.
+- Path argument count is capped at `GUARD_MAX_PATHS = 256` per `EXEC` in both Python and C99; passing 257 or more path arguments is refused with `ERR_EXEC_FLAG_DENIED` (`too many path args`).
 - `ls` with no path, and `grep -r` with no path, are `ERR_EXEC_PATH_REQUIRED` (they would read the working directory).
 
 ### Item 9 — RT-06: frame-bound approval in a local run

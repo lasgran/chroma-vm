@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(os.environ.get("CHROMA_ROOT", str(Path(__file__).resolve().parent.parent))).resolve()
 sys.path.insert(0, str(ROOT))
 
-from chroma_lang.compiler import compile_source  # noqa: E402
+from chroma_lang.compiler import ChromaCompileError, compile_source  # noqa: E402
 from chroma_lang.owner import OwnerAuthority  # noqa: E402
 from chroma_lang.vm import ChromaFreezeFrame, build_node_identities  # noqa: E402
 
@@ -104,7 +104,7 @@ class Base(unittest.TestCase):
     def compile(self, body, allow=("rm",), scope=None, node=None):
         nd = f' node("{node}")' if node else ""
         al = ", ".join(f'"{a}"' for a in allow)
-        src = (f'program apagar {{\n  @cap k = scope("{scope or self.scope}"){nd} allow({al}) boil(200)\n{body}\n}}\n')
+        src = (f'program apagar {{\n  @cap k = scope({json.dumps(Path(scope or self.scope).as_posix())}){nd} allow({al}) boil(200)\n{body}\n}}\n')
         m = compile_source(src)
         self.n += 1
         p = self.td / f"prog{self.n}.chrm"
@@ -124,7 +124,7 @@ class Base(unittest.TestCase):
                  now_ms=NOW, ttl_ms=600_000, nonce=nonce or f"n{self.n}x{os.getpid()}")
         a.update(kw)
         if target is not None and "targets" in inspect.signature(OWNER.approve_exec).parameters:
-            a["targets"] = [{"arg_index": argv.index(str(target)), "sha256": sha(target)}]
+            a["targets"] = [{"arg_index": argv.index(Path(target).as_posix()), "sha256": sha(target)}]
         return OWNER.approve_exec(**a)
 
 
@@ -179,7 +179,7 @@ class Item03DestinationPermission(Base):
     def setup_rm(self):
         m, p = self.compile(self.exec_body("rm", "--", data="a.txt"))
         tgt = self.scope / "a.txt"
-        return m, p, tgt, ["rm", "--", str(tgt)]
+        return m, p, tgt, ["rm", "--", tgt.as_posix()]
 
     def test_required_belief_enforced_without_query(self):
         m, p, tgt, argv = self.setup_rm()
@@ -220,7 +220,9 @@ class Item04BareArgv0(Base):
         for cmd in ("/tmp/evil/cat", "./cat", "../cat", "sub/cat", "..\\\\\\\\cat", "\\\\\\\\\\\\\\\\host\\\\\\\\s\\\\\\\\cat", "C:cat"):
             try:
                 _, p = self.compile(self.exec_body(cmd), allow=(cmd,))
-            except Exception:
+            except ChromaCompileError as exc:
+                if IS_038:
+                    self.assertIn("EXEC_ARGV0_NOT_BARE_NAME", str(exc), cmd)
                 continue  # refused by the compiler: fine
             rule = {"arg_validators": [], "allow_command_launcher": True}
             pol = self.pol({cmd: rule, "cat": rule})
@@ -234,7 +236,7 @@ class Item05ContentBinding(Base):
     def test_changed_content_after_approval_refused(self):
         m, p = self.compile(self.exec_body("rm", "--", data="a.txt"))
         tgt = self.scope / "a.txt"
-        argv = ["rm", "--", str(tgt)]
+        argv = ["rm", "--", tgt.as_posix()]
         tok = self.approve(m, argv, target=tgt)
         tgt.write_text("TROCADO depois da aprovacao\n")
         for vm in VMS:
@@ -245,7 +247,7 @@ class Item05ContentBinding(Base):
 
     def test_approval_without_hash_refused(self):
         m, p = self.compile(self.exec_body("rm", "--", data="a.txt"))
-        tok = self.approve(m, ["rm", "--", str(self.scope / "a.txt")])
+        tok = self.approve(m, ["rm", "--", (self.scope / "a.txt").as_posix()])
         for vm in VMS:
             r = self.cli(vm, "run", self.pol(self.rm_cmd()), inp=p, beliefs={"permissao": [1.0, 0.9]}, approvals=[tok])
             self.assertEqual(r["exec"], [], vm)
@@ -258,7 +260,7 @@ class Item06ActionBudget(Base):
            '  #data b = "b.txt"\n  #data be = endorse(b, max_bpb=16.0)\n  #data rb = !exec(@k, ["rm", "--"], be)\n  halt rb')
 
     def approvals(self, m):
-        return [self.approve(m, ["rm", "--", str(self.scope / n)], target=self.scope / n) for n in ("a.txt", "b.txt")]
+        return [self.approve(m, ["rm", "--", (self.scope / n).as_posix()], target=self.scope / n) for n in ("a.txt", "b.txt")]
 
     def test_second_deletion_exceeds_default_budget(self):
         m, p = self.compile(self.TWO)
@@ -266,7 +268,7 @@ class Item06ActionBudget(Base):
             r = self.cli(vm, "run", self.pol(self.rm_cmd()), inp=p, beliefs={"permissao": [1.0, 0.9]},
                          approvals=self.approvals(m))
             self.assertEqual(r["err"], "ERR_EXEC_ACTION_LIMIT", vm)
-            self.assertEqual(r["exec"], [["rm", "--", str(self.scope / "a.txt")]], vm)
+            self.assertEqual(r["exec"], [["rm", "--", (self.scope / "a.txt").as_posix()]], vm)
 
     def test_policy_can_raise_budget(self):
         if not IS_038:
@@ -280,8 +282,8 @@ class Item06ActionBudget(Base):
     def test_budget_survives_hop_both_directions(self):
         body = ('  #data ra = !exec(@k, ["rm", "--", "a.txt"])\n  hop @agy-junon using @j\n'
                 '  #data rb = !exec(@j, ["rm", "--", "b.txt"])\n  halt rb')
-        src = (f'program apagar {{\n  @cap k = scope("{self.scope}") node("night-box") allow("rm") boil(200)\n'
-               f'  @cap j = scope("{self.scope}") node("agy-junon") allow("rm") boil(200)\n{body}\n}}\n')
+        src = (f'program apagar {{\n  @cap k = scope({json.dumps(self.scope.as_posix())}) node("night-box") allow("rm") boil(200)\n'
+               f'  @cap j = scope({json.dumps(self.scope.as_posix())}) node("agy-junon") allow("rm") boil(200)\n{body}\n}}\n')
         m = compile_source(src)
         p = self.td / "hop.chrm"
         p.write_bytes(m.to_bytes())
@@ -290,10 +292,10 @@ class Item06ActionBudget(Base):
             for second in VMS:
                 bel = {"permissao": [1.0, 0.9]}
                 leg1 = self.cli(first, "run", self.pol(self.rm_cmd(), hops=("agy-junon",)), inp=p, beliefs=bel,
-                                approvals=[self.approve(m, ["rm", "--", str(ta)], target=ta)])
+                                approvals=[self.approve(m, ["rm", "--", ta.as_posix()], target=ta)])
                 self.assertEqual(leg1["status"], "HOP_OUT", (first, leg1["err"]))
                 fr = ChromaFreezeFrame.from_dict(json.loads(leg1["frame"].read_text()))
-                tok = self.approve(m, ["rm", "--", str(tb)], target=tb, node="agy-junon",
+                tok = self.approve(m, ["rm", "--", tb.as_posix()], target=tb, node="agy-junon",
                                    frame_id=fr.frame_id, content_sha256=fr.content_sha256)
                 leg2 = self.cli(second, "thaw", self.pol(self.rm_cmd(), node="agy-junon", hops=("night-box",)),
                                 frame=leg1["frame"], node="agy-junon", beliefs=bel, approvals=[tok], now=NOW + 10)
@@ -306,7 +308,7 @@ class Item07FileArgsStayInScope(Base):
             _, p = self.compile(self.exec_body(*argv, data="a.txt"), allow=(cmd,))
             for vm in VMS:
                 r = self.cli(vm, "run", self.pol({cmd: {"arg_validators": ["identifier"]}}), inp=p)
-                self.assertEqual(r["exec"], [argv + [str(self.scope / "a.txt")]], (vm, argv, r["err"]))
+                self.assertEqual(r["exec"], [argv + [(self.scope / "a.txt").as_posix()]], (vm, argv, r["err"]))
 
     def test_attached_flag_values_cannot_escape_to_cwd(self):
         for arg in ("--file=segredo", "-ifsegredo", "--file=../secret.txt", "-f../secret.txt"):
@@ -321,7 +323,7 @@ class Item07FileArgsStayInScope(Base):
             self.skipTest("allowed_flags is new in 0.3.8")
         pol = self.pol({"mytool": {"arg_validators": [], "allowed_flags": ["--file"], "allow_command_launcher": True}})
         m, p = self.compile(self.exec_body("mytool", "--file=a.txt"), allow=("mytool",))
-        argv = ["mytool", f"--file={self.scope / 'a.txt'}"]
+        argv = ["mytool", f"--file={(self.scope / 'a.txt').as_posix()}"]
         for vm in VMS:
             r = self.cli(vm, "run", pol, inp=p, approvals=[self.approve(m, argv, targets=[{"arg_index": 1, "sha256": sha(self.scope / "a.txt")}])])
             self.assertEqual(r["exec"], [argv], (vm, r["err"], r["raw"].get("error_detail")))
@@ -342,6 +344,25 @@ class Item08FlagTable(Base):
                 r = self.cli(vm, "run", self.pol({argv[0]: {"arg_validators": ["identifier"], "max_args": 8}}), inp=p)
                 self.assertEqual(r["status"], "HALTED", (vm, argv, r["err"]))
 
+    def test_non_ascii_short_flag_refused(self):
+        if not IS_038:
+            self.skipTest("allowed_flags is new in 0.3.8")
+        pol = self.pol({"mytool": {"arg_validators": [], "allowed_flags": ["-é"], "allow_command_launcher": True}})
+        _, p = self.compile(self.exec_body("mytool", "-é"), allow=("mytool",))
+        for vm in VMS:
+            r = self.cli(vm, "run", pol, inp=p)
+            self.assertEqual((r["err"], r["exec"]), ("ERR_EXEC_FLAG_DENIED", []), vm)
+
+    def test_too_many_path_args_refused(self):
+        if not IS_038:
+            self.skipTest("guard path cap is new in 0.3.8")
+        pol = self.pol({"sha256sum": {"arg_validators": ["identifier"], "max_args": 300}})
+        _, p = self.compile(self.exec_body("sha256sum", "--", *(["a.txt"] * 257)), allow=("sha256sum",))
+        for vm in VMS:
+            r = self.cli(vm, "run", pol, inp=p)
+            self.assertEqual((r["err"], r["exec"]), ("ERR_EXEC_FLAG_DENIED", []), vm)
+            self.assertIn("too many path args", r["raw"].get("error_detail", ""), vm)
+
 
 class Item09FrameBoundApprovalInLocalRun(Base):
     def test_refused(self):
@@ -349,7 +370,7 @@ class Item09FrameBoundApprovalInLocalRun(Base):
         tgt = self.scope / "a.txt"
         for extra in ({"frame_id": "outro-frame"}, {"content_sha256": "ab" * 32},
                       {"frame_id": "outro-frame", "content_sha256": "ab" * 32}):
-            tok = self.approve(m, ["rm", "--", str(tgt)], target=tgt, **extra)
+            tok = self.approve(m, ["rm", "--", tgt.as_posix()], target=tgt, **extra)
             for vm in VMS:
                 r = self.cli(vm, "run", self.pol(self.rm_cmd()), inp=p, beliefs={"permissao": [1.0, 0.9]}, approvals=[tok])
                 self.assertEqual(r["exec"], [], (vm, extra))
@@ -390,7 +411,7 @@ class Item11StrictParsing(Base):
     def test_negative_issued_at_refused(self):
         m, p = self.compile(self.exec_body("rm", "--", data="a.txt"))
         tgt = self.scope / "a.txt"
-        tok = self.approve(m, ["rm", "--", str(tgt)], target=tgt, now_ms=-5, ttl_ms=NOW + 600_000)
+        tok = self.approve(m, ["rm", "--", tgt.as_posix()], target=tgt, now_ms=-5, ttl_ms=NOW + 600_000)
         for vm in VMS:
             r = self.cli(vm, "run", self.pol(self.rm_cmd()), inp=p, beliefs={"permissao": [1.0, 0.9]}, approvals=[tok])
             self.assertEqual(r["exec"], [], vm)

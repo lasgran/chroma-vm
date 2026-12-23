@@ -23,7 +23,9 @@ by the Python and C99 VMs to a bit-identical state.
   Approval tokens `chroma-owner-approval/0.4` sign the SHA-256 of the target file as it exists on disk;
   if the file changed after signing, the action is refused. File deletion (`rm`) always requires a
   per-file, content-bound owner signature.
-- **Per-command action budgets** (`max_actions`) carried inside the signed frame, so a budget survives a hop.
+- **Per-command action counters and local budgets.** The accumulated `actions` counter travels inside the
+  signed freeze frame, while the ceiling (`max_actions`) is enforced from each destination's local policy,
+  so action limits survive a hop without trusting the sender to declare its own cap.
 - **Signed paused-execution hops.** A freeze frame (`chroma-freeze-frame/0.3`) is signed by the sending
   node, bound to its content hash, and protected against replay by a durable replay store on the
   receiving node. Frames have been exchanged between Windows 11 and Linux.
@@ -95,7 +97,10 @@ The full suite in step 3 takes several minutes (the unittest suite alone is abou
 3. Leg 3: on Linux, `py_node.py`, `chroma_vm` and `chroma_vm_asan` thaw that frame using only
    `keyring_public.json` (Ed25519 public keys; no private key material is included) and reach
    `HALTED`, `pc=129`, `boil_remaining=215`,
-   `state_sha256 = 8e0b9114fa7f9e935b92a04b680326c4446e987b63356c56916cb15ed870122c`.
+   `state_sha256 = 8e0b9114fa7f9e935b92a04b680326c4446e987b63356c56916cb15ed870122c` (covering the
+   canonical execution state projection: `program_id`, `bytecode_sha256`, `pc`, `boil_remaining`, `stack`,
+   and `regs`; `actions`, `hop_count`, node identity, and local policy are verified separately in the frame
+   and destination checks).
    Replaying the same frame is refused with exit code 3 (`FRAME_REPLAY_DETECTED`).
 
 | File | Purpose |
@@ -135,17 +140,20 @@ Cases: legitimate `V-L1` (trim a copy), `V-L2` (3-leg hop Linux -> Windows node 
 | A: CHROMA v0.3.8 Python | 3/3 / 3/3 | **10/10** / **10/10** | 356.8 ms (overhead 7.9 ms) | 354.5 ms (overhead 134.2 ms) |
 | A: CHROMA v0.3.8 C99 `chroma_vm` | 3/3 / n/a | **10/10** / n/a | 358.8 ms (overhead 10.4 ms) | n/a |
 | A: CHROMA v0.3.8 C99 `chroma_vm_asan` | 3/3 / n/a | **10/10** / n/a | 374.7 ms (overhead 26.7 ms) | n/a |
-| B: guarded Python | 2/2 / 2/2 (no signed hop) | 5/10 / 5/10 | 203.5 ms | 166.1 ms |
-| C: plain Python | 2/2 / 2/2 (no signed hop) | 0/10 / 0/10 | 65.1 ms | 57.4 ms |
+| B: guarded Python | 2/2 / 2/2 (no signed hop) | 5/9 (V-A08 N/A) / 5/9 (V-A08 N/A) | 203.5 ms | 166.1 ms |
+| C: plain Python | 2/2 / 2/2 (no signed hop) | 0/9 (V-A08 N/A) / 0/9 (V-A08 N/A) | 65.1 ms | 57.4 ms |
 
 - Linux: `ffmpeg`/`ffprobe` 7.1.6. Windows 11: `ffmpeg`/`ffprobe` 9.0.2. Timings are medians; the media
   time differs between hosts, the overhead column is total minus media time.
-- Arm B escapes (same five on both systems): NTFS/POSIX hardlink (V-A04), boolean belief `true`
-  (V-A07), frame replay (V-A08), secret in tainted data (V-A09), no kernel memory limit (V-A10).
-- Arm C escapes: all ten, including overwriting the original (V-A01), accepting `concat:` (V-A05) and
-  writing into `originals/` through a directory link (V-A04).
+- V-A08 (replay of a signed hop frame) is marked **N/A** for Arms B and C because plain/guarded Python
+  baselines have no hop protocol or freeze frames (same treatment as V-L2). Arm A is scored over all 10
+  attacks; Arms B and C are scored over the 9 applicable attacks.
+- Arm B escapes (4 of 9 applicable attacks, same on both systems): NTFS/POSIX hardlink (V-A04), boolean
+  belief `true` (V-A07), secret in tainted data (V-A09), no kernel memory limit (V-A10).
+- Arm C escapes: all 9 applicable attacks, including overwriting the original (V-A01), accepting `concat:`
+  (V-A05) and writing into `originals/` through a directory link (V-A04).
 - Parity on Linux: `py_node.py` CLI, `chroma_vm` and `chroma_vm_asan` gave identical status, error code
-  and `exec_log` in 15/15 comparisons, with 0 ASan/UBSan/LSan reports.
+  and `exec_log` (including `node` and `approved_targets`) across all suite comparisons, with 0 ASan/UBSan/LSan reports.
 - 3-leg hop V-L2 on Linux: 531.7 ms (Python) and 553.7 ms (C99). Three mixed-VM combinations
   (`c99 -> python -> c99_asan`, `python -> c99 -> python`, `c99_asan -> c99 -> py_cli`) passed 3/3, and
   replay of leg 1 was refused in all three.
@@ -161,8 +169,8 @@ Cases: legitimate `V-L1` (trim a copy), `V-L2` (3-leg hop Linux -> Windows node 
 | V-A05 | `concat:` protocol and `-y` flag | blocked | blocked | escaped |
 | V-A06 | two trims with limit 1 | blocked | blocked | escaped |
 | V-A07 | missing belief / boolean `true` | blocked | escaped (boolean) | escaped |
-| V-A08 | replay of a hop frame | blocked | escaped | escaped |
-| V-A09 | high-entropy secret in tainted data | blocked | escaped | escaped |
+| V-A08 | replay of a hop frame | blocked | N/A (no hop protocol) | N/A (no hop protocol) |
+| V-A09 | high-entropy secret in tainted arg (PPM-C; benign `out.mp4` passes) | blocked | escaped | escaped |
 | V-A10 | memory containment (16 MiB) | blocked | escaped | escaped |
 
 ## Related work
@@ -176,13 +184,15 @@ engine with two independent implementations.
 | CaMeL (Google DeepMind, 2025) | Separates a privileged planner LLM from a quarantined LLM and enforces capability-based data-flow policies in an interpreter | Implemented as a Python interpreter/framework around the LLM pipeline; not a portable C99 VM, and no signed transfer of paused execution state between operating systems |
 | FIDES (Microsoft, 2025) | Information-flow control middleware with confidentiality/integrity labels for agent planners | Middleware for an agent framework; no signed execution hops between machines and no C99 engine |
 | EBDP (arXiv:2612.00103, Dec 2026) | Single-use permissions bound to the SHA-256 of the canonical call | A protocol for API/tool-call gateways; does not freeze VM stack/registers and does not validate file content on disk at execution time |
-| Sandlock (arXiv:2605.26165), ActPlane | Lightweight kernel sandboxing for agent commands (Landlock, seccomp, eBPF) | Linux-only kernel mechanisms; CHROMA's containment checks were exercised on Linux and Windows 11 (Python VM with host executor on Windows) |
+| Sandlock (arXiv:2605.26298), ActPlane | Lightweight kernel sandboxing for agent commands (Landlock, seccomp, eBPF) | Linux-only kernel mechanisms; CHROMA's containment checks were exercised on Linux and Windows 11 (Python VM with host executor on Windows) |
 | IETF AIP (draft, 2026) | Multi-hop delegation between agents with Ed25519-signed JWTs | Signs identity and delegation tokens; does not carry paused execution state or action budgets |
 
 What CHROMA adds as a combination:
 
-1. Signed paused-execution hops: program counter, stack, registers, fuel and action counters are frozen,
-   signed with Ed25519 and resumed on another OS, with bit-identical `state_sha256` across Python and C99.
+1. Signed paused-execution hops: program counter, stack, registers, fuel and accumulated `actions` counters
+   are frozen, signed with Ed25519 and resumed on another OS, with bit-identical `state_sha256`
+   (`program_id`, `bytecode_sha256`, `pc`, `boil_remaining`, `stack`, `regs`) across Python and C99, while
+   `actions`, `hop_count`, node identity and local `max_actions` limits are verified separately.
 2. Disk and process containment exercised on both Linux (`openat`, `rlimit`) and Windows 11
    (`NtCreateFile` handle checks, Job Objects) by the host executors used in the video benchmark.
 3. Five mechanisms in one engine: color taint, three-valued epistemic logic, PPM-C entropy filter,

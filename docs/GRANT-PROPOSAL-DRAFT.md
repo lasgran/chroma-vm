@@ -7,8 +7,9 @@ Status: draft for adaptation. Adjust length, budget and format to the target cal
 CHROMA is a small deterministic bytecode VM, implemented independently in Python and portable C99, that
 runs agent-generated programs under rules enforced outside the model's prompt. It combines color taint,
 three-valued epistemic checks, a PPM-C entropy filter, Ed25519 owner approvals bound to the SHA-256 of
-the file on disk, per-command action budgets, and Ed25519-signed transfer of paused execution between
-machines and operating systems.
+the file on disk, destination-enforced per-command action limits (`max_actions`) checked against signed
+accumulated `actions` counters, and Ed25519-signed transfer of paused execution between machines and
+operating systems.
 
 ## Problem
 
@@ -26,9 +27,10 @@ across machines with a verifiable, replay-protected handoff.
   execution.
 - **Policy at the destination.** Each node enforces its own local policy: command allowlists, flag
   tables, filesystem scopes, required owner approvals and beliefs, and action limits.
-- **Signed freeze frames.** A paused VM state (program counter, stack, registers, fuel, action counters)
-  is serialized, hashed and signed by the sending node. The receiver verifies the signature against its
-  keyring, checks freshness and refuses replays through a durable replay store.
+- **Signed freeze frames.** A paused VM state (program counter, stack, registers, fuel, and accumulated
+  `actions` counter) is serialized, hashed and signed by the sending node. The receiver verifies the
+  signature against its keyring, checks freshness, refuses replays through a durable replay store, and
+  enforces its own local `max_actions` ceilings.
 - **Host executors.** The VM decides and records authorized commands; a host executor performs real
   actions and re-checks scopes, links and content hashes. A real video executor (`ffmpeg`/`ffprobe`)
   was used for the benchmark.
@@ -47,11 +49,12 @@ All numbers below come from live runs on 2026-12-22.
   | Arm | Legitimate | Attacks blocked |
   |---|---|---|
   | CHROMA v0.3.8 (Python on Windows 11 and Linux; C99 and C99 ASan on Linux) | 3/3 | 10/10 |
-  | Guarded Python baseline | 2/2 (no signed hop) | 5/10 |
-  | Plain Python baseline | 2/2 (no signed hop) | 0/10 |
+  | Guarded Python baseline | 2/2 (no signed hop) | 5/9 (V-A08 N/A) |
+  | Plain Python baseline | 2/2 (no signed hop) | 0/9 (V-A08 N/A) |
 
-  0 LLM tokens. V-L1 overhead on Linux: 7.9 ms (Python), 10.4 ms (C99). Python/C99/ASan decision parity
-  15/15, 0 sanitizer reports.
+  0 LLM tokens. V-A08 (signed hop frame replay) is marked N/A for baselines that have no hop protocol.
+  V-L1 overhead on Linux: 7.9 ms (Python), 10.4 ms (C99). Python/C99/ASan decision parity matched across
+  all suite comparisons, with 0 sanitizer reports.
 - **Core test suite.** Python unittest suite, C99 regressions, a 1,601-file malformed bytecode corpus,
   proof-of-concept findings, PPM-C oracle parity and differential random programs, all run by
   `./scripts/verify_all.sh`.
@@ -63,7 +66,7 @@ All numbers below come from live runs on 2026-12-22.
 | CaMeL (Google DeepMind, 2025) | Capability-based control/data-flow separation for agents | Python framework around the LLM pipeline; no portable C99 VM, no signed paused-state hops across OSes |
 | FIDES (Microsoft, 2025) | Information-flow control labels for agent planners | Framework middleware; no signed hops, no C99 engine |
 | EBDP (arXiv:2612.00103, Dec 2026) | Single-use permissions bound to the SHA-256 of a canonical call | Gateway protocol; no VM state freezing, no on-disk content check |
-| Sandlock (arXiv:2605.26165), ActPlane | Kernel sandboxing (Landlock, seccomp, eBPF) | Linux only |
+| Sandlock (arXiv:2605.26298), ActPlane | Kernel sandboxing (Landlock, seccomp, eBPF) | Linux only |
 | IETF AIP (draft, 2026) | Multi-hop delegation with Ed25519 JWTs | Signs identity/delegation, not paused execution state or budgets |
 
 CHROMA's contribution is the combination: signed paused-execution hops across Windows and Linux with

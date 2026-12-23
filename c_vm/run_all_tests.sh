@@ -54,7 +54,12 @@ echo; echo "== C99-RT-1..4 regressions + 1,601 malformed corpus on chroma_vm_asa
 python3 regress_c99_rt.py ./chroma_vm_asan | tee run/regress_c99_rt_output.txt | grep -E "FAIL|corpus|FAILS" || fail=1
 
 echo; echo "== 9 findings as raw .chrm/frames on Python v0.3 vs C99 v0.3 (ASan) =="
-(cd .. && python3 poc_c99_v02.py c_vm/chroma_vm_asan > poc_c99_v02_output.txt 2>&1; tail -2 poc_c99_v02_output.txt) || fail=1
+if (cd .. && python3 poc_c99_v02.py c_vm/chroma_vm_asan > poc_c99_v02_output.txt 2>&1); then
+  tail -2 ../poc_c99_v02_output.txt
+else
+  tail -20 ../poc_c99_v02_output.txt
+  fail=1
+fi
 
 echo; echo "== ENDORSE oracle parity (PPM-C windowed) =="
 python3 oracle_parity_v02.py ./chroma_vm_asan || fail=1
@@ -69,6 +74,8 @@ for s in 1 7 42 99 1234; do
 done
 python3 hopdiff_v02.py 5 150 ./chroma_vm_asan > run/hopdiff_v02_output.txt || fail=1
 tail -1 run/hopdiff_v02_output.txt
+python3 difftest_v038.py 6000000 1000 "$PWD/chroma_vm_asan" > run/difftest_v038_output.txt || fail=1
+tail -2 run/difftest_v038_output.txt
 
 NOW=1797805000000
 K=run/keyring.json

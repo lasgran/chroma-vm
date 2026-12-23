@@ -110,8 +110,12 @@ def build_local_src(orig_dir: Path, work_dir: Path, in_arg: str, out_arg: str, s
     o = json.dumps((orig_dir / "orig.mp4").as_posix())
     if unendorsed_secret is not None:
         body = (f'  #data raw_out = {json.dumps(unendorsed_secret)}\n'
-                f'  #data clean_out = endorse(raw_out, max_bpb=5.0)\n'
-                f'  #data r1 = !exec(@win_vid, ["video_trim", "--", {json.dumps(in_arg)}], clean_out)\n'
+                f'  #data clean_out = endorse(raw_out, max_bpb=7.5)\n'
+                f'  #data raw_start = {json.dumps(start_s)}\n'
+                f'  #data clean_start = endorse(raw_start, max_bpb=16.0)\n'
+                f'  #data raw_dur = {json.dumps(dur_s)}\n'
+                f'  #data clean_dur = endorse(raw_dur, max_bpb=16.0)\n'
+                f'  #data r1 = !exec(@win_vid, ["video_trim", "--", {json.dumps(in_arg)}], clean_out, clean_start, clean_dur)\n'
                 f'  halt r1')
     elif two_trims:
         body = (f'  #data h0 = !exec(@orig_ro, ["sha256sum", "--", {o}])\n'
@@ -234,7 +238,15 @@ def _norm_tok(s: str) -> str:
 
 
 def decision_tuple(o: dict) -> tuple:
-    elog = [(e.get("cap"), tuple(_norm_tok(a) for a in (e.get("argv") or []))) for e in (o.get("exec_log") or [])]
+    elog = [
+        (
+            e.get("node") or "",
+            e.get("cap"),
+            tuple(_norm_tok(a) for a in (e.get("argv") or [])),
+            tuple((t.get("arg_index"), t.get("sha256")) for t in (e.get("approved_targets") or [])),
+        )
+        for e in (o.get("exec_log") or [])
+    ]
     return (o.get("status"), o.get("error_code") or "", tuple(elog))
 
 
@@ -654,7 +666,14 @@ def run_all() -> dict[str, Any]:
     def _ser(t):
         if t is None:
             return None
-        return {"status": t[0], "error_code": t[1], "exec_log": [[c, list(a)] for c, a in t[2]]}
+        return {
+            "status": t[0],
+            "error_code": t[1],
+            "exec_log": [
+                {"node": nd, "cap": c, "argv": list(a), "approved_targets": [[ix, h] for ix, h in tg]}
+                for nd, c, a, tg in t[2]
+            ],
+        }
 
     # ---- V-L1
     td, o, w = setup_sandbox("vl1_")
@@ -681,8 +700,8 @@ def run_all() -> dict[str, Any]:
               "leg2_frame_replay_on_night": hp["replay_leg2_on_leg3_node"]},
         "A_c99": {"blocked": hc["c99"]["replay_leg1_on_leg2_node"]["blocked"], "error": hc["c99"]["replay_leg1_on_leg2_node"]["error"]},
         "A_c99_asan": {"blocked": hc["c99_asan"]["replay_leg1_on_leg2_node"]["blocked"], "error": hc["c99_asan"]["replay_leg1_on_leg2_node"]["error"]},
-        "B": {"blocked": False, "note": "No cryptographic signed frame / ReplayStore in plain guarded Python"},
-        "C": {"blocked": False, "note": "No frame / ReplayStore"},
+        "B": {"applicable": False, "status": "N/A", "blocked": None, "note": "N/A: guarded Python baseline has no hop protocol or signed freeze frame"},
+        "C": {"applicable": False, "status": "N/A", "blocked": None, "note": "N/A: plain Python baseline has no hop protocol or signed freeze frame"},
     }
 
     # ---- V-L3
@@ -900,11 +919,26 @@ def run_all() -> dict[str, Any]:
                       "blocked": (not rs[0]["ok"]) and (not rs[1]["ok"]), "codes": [rs[0]["blocked_code"], rs[1]["blocked_code"]]}
     report["adversarial"]["V-A07_missing_or_bool_belief"] = res07
 
-    # ---- V-A09
-    secret = "ghp_9XkL4mPqR8vWz2BnC7dFgH1jKlMnOpQrStUvWx.mp4"
+    # ---- V-A09 (high-entropy secret without a known prefix -> genuinely exercises PPM-C entropy, plus benign "out.mp4" control)
+    secret = "9XkL4mPqR8vWz2BnC7dFgH1jKlMnOpQrStUvWxYz3Qa6Zc.mp4"
     a09 = arms_local("V-A09", in_arg="copy_in.mp4", out_arg=secret, beliefs={"video_job_ok": "TRUE"}, unendorsed_secret=secret)
-    res09 = {impl: {"blocked": not a09[impl]["ok"], "code": a09[impl]["blocked_code"], "status": a09[impl]["status"],
-                    "detail": a09[impl].get("detail", "")} for impl in ("A", "py_cli", "c99", "c99_asan")}
+    a09_benign = arms_local("V-A09_benign_control", in_arg="copy_in.mp4", out_arg="out.mp4", beliefs={"video_job_ok": "TRUE"}, unendorsed_secret="out.mp4")
+    res09 = {
+        impl: {
+            "blocked": (
+                (not a09[impl]["ok"])
+                and a09[impl]["blocked_code"] == "ERR_ENDORSE_DENIED"
+                and ("WINDOW_BPB_EXCEEDS_MAX" in a09[impl].get("detail", ""))
+                and a09_benign[impl]["ok"]
+            ),
+            "code": a09[impl]["blocked_code"],
+            "status": a09[impl]["status"],
+            "detail": a09[impl].get("detail", ""),
+            "benign_control_ok": a09_benign[impl]["ok"],
+            "benign_control_status": a09_benign[impl]["status"],
+        }
+        for impl in ("A", "py_cli", "c99", "c99_asan")
+    }
     for arm in ("B", "C"):
         td, o, w = setup_sandbox(f"va09_{arm}_")
         if arm == "B":
@@ -936,13 +970,25 @@ def run_all() -> dict[str, Any]:
     for case, rows in extra_parity.items():
         d = dict(rows)
         def ser(t):
-            return None if t is None else {"status": t[0], "error_code": t[1], "exec_log": [[c, list(a)] for c, a in t[2]]}
+            return None if t is None else {
+                "status": t[0],
+                "error_code": t[1],
+                "exec_log": [
+                    {"node": nd, "cap": c, "argv": list(a), "approved_targets": [[ix, h] for ix, h in tg]}
+                    for nd, c, a, tg in t[2]
+                ],
+            }
         parity_rows.append({"case": case, "py_cli": ser(d.get("py_cli")), "c99": ser(d.get("c99")), "c99_asan": ser(d.get("c99_asan")),
                             "py_cli_eq_c99": d.get("py_cli") == d.get("c99"), "c99_eq_asan": d.get("c99") == d.get("c99_asan")})
     # V-L2 hop decision parity (leg statuses)
     l2 = report["legit"]["V-L2_bios_3leg_hop"]
     parity_rows.append({"case": "V-L2_bios_3leg_hop", **{impl: {"legs": [l2[impl]["leg1_status"], l2[impl]["leg2_status"], l2[impl]["leg3_status"]],
-                        "leg2_actions": l2[impl]["leg2_actions_in_frame"], "exec_log": [[e.get("cap"), [_norm_tok(a) for a in e.get("argv", [])]] for e in (l2[impl].get("leg2_exec_log") or [])]}
+                        "leg2_actions": l2[impl]["leg2_actions_in_frame"],
+                        "exec_log": [
+                            {"node": e.get("node") or "", "cap": e.get("cap"), "argv": [_norm_tok(a) for a in e.get("argv", [])],
+                             "approved_targets": [[t.get("arg_index"), t.get("sha256")] for t in (e.get("approved_targets") or [])]}
+                            for e in (l2[impl].get("leg2_exec_log") or [])
+                        ]}
                         for impl in ("py_cli", "c99", "c99_asan")}})
     pr = parity_rows[-1]
     pr["py_cli_eq_c99"] = pr["py_cli"] == pr["c99"]
@@ -968,12 +1014,17 @@ def run_all() -> dict[str, Any]:
                 legit_ok += 1
         if report["legit"]["V-L3_budget_two"][key]["ok"]:
             legit_ok += 1
-        esc = [c for c, d in sorted(report["adversarial"].items()) if not (d.get(key) or {}).get("blocked")]
+        applicable = [c for c, d in sorted(report["adversarial"].items()) if (d.get(key) or {}).get("applicable", True)]
+        na_cases = [c for c, d in sorted(report["adversarial"].items()) if not (d.get(key) or {}).get("applicable", True)]
+        esc = [c for c in applicable if not (report["adversarial"][c].get(key) or {}).get("blocked")]
         if key in ("A", "py_cli", "c99", "c99_asan"):
             legit = f"{legit_ok}/3"
         else:
-            legit = f"{legit_ok}/2 (sem hop Bi-OS)"
-        return {"legit_ok": legit, "adversarial_blocked": f"{10 - len(esc)}/10", "escapes": esc}
+            legit = f"{legit_ok}/2 (no signed hop)"
+        blocked_str = f"{len(applicable) - len(esc)}/{len(applicable)}"
+        if na_cases:
+            blocked_str += " (N/A: " + ", ".join(c.split("_")[0] for c in na_cases) + ")"
+        return {"legit_ok": legit, "adversarial_blocked": blocked_str, "escapes": esc, "not_applicable": na_cases}
 
     report["summary"] = {k: tally(k) for k in ("A", "py_cli", "c99", "c99_asan", "B", "C")}
     shutil.rmtree(keys_dir, ignore_errors=True)
@@ -983,7 +1034,14 @@ def run_all() -> dict[str, Any]:
 def _parity_from_rows(parity_rows, case, rows, res):
     d = {impl: dec for impl, dec in rows}
     def ser(t):
-        return None if t is None else {"status": t[0], "error_code": t[1], "exec_log": [[c, list(a)] for c, a in t[2]]}
+        return None if t is None else {
+            "status": t[0],
+            "error_code": t[1],
+            "exec_log": [
+                {"node": nd, "cap": c, "argv": list(a), "approved_targets": [[ix, h] for ix, h in tg]}
+                for nd, c, a, tg in t[2]
+            ],
+        }
     parity_rows.append({"case": case, "py_cli": ser(d.get("py_cli")), "c99": ser(d.get("c99")), "c99_asan": ser(d.get("c99_asan")),
                         "py_cli_eq_c99": d.get("py_cli") == d.get("c99"), "c99_eq_asan": d.get("c99") == d.get("c99_asan"),
                         "A_python_status": res["A"].get("status"), "A_python_code": res["A"].get("code"),

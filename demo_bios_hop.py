@@ -166,5 +166,18 @@ def run_demo(export_vectors_path: Path | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    out_p = Path(__file__).resolve().parent / "parity_vectors_v03.json"
-    run_demo(export_vectors_path=out_p)
+    write_vectors = "--write-vectors" in sys.argv[1:]
+    ref_p = Path(__file__).resolve().parent / "parity_vectors_v03.json"
+    vectors = run_demo(export_vectors_path=ref_p if write_vectors else None)
+    if not write_vectors and ref_p.exists():
+        ref = json.loads(ref_p.read_text(encoding="utf-8"))
+        inv = (
+            "name", "program_id", "bytecode_hex", "bytecode_sha256", "total_bytes", "code_bytes",
+            "leg1_pc", "leg1_boil_remaining", "leg2_pc", "leg2_boil_remaining",
+            "leg3_pc", "leg3_boil_remaining", "leg3_return",
+        )
+        assert ref.get("schema") == vectors["schema"], f"schema mismatch in {ref_p}"
+        r0, v0 = ref["vectors"][0], vectors["vectors"][0]
+        mism = [k for k in inv if r0.get(k) != v0.get(k)]
+        assert not mism, f"Bi-OS parity vector invariants diverged from {ref_p}: {mism}"
+        print(f"\nVerified Bi-OS parity invariants (read-only; pass --write-vectors to update) == {ref_p}")

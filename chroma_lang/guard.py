@@ -23,6 +23,7 @@ REFUSED_DESTRUCTIVE = frozenset(
 
 BELIEF_MIN_F_BPS = 9000
 BELIEF_MIN_C_BPS = 8000
+GUARD_MAX_PATHS = 256
 
 
 def _spec(flags: str = "", values: Optional[dict] = None, words: str = "", kinds: tuple = (), rest: str = "path") -> dict:
@@ -106,12 +107,14 @@ def classify_argv(cmd: str, argv: list, allowed_flags: Optional[tuple], arg_kind
                     if allowed_flags is None or name not in allowed_flags:
                         return denied(tok)
                     if eq:
+                        if len(paths) >= GUARD_MAX_PATHS:
+                            return "ERR_EXEC_FLAG_DENIED", "too many path args", [], False
                         paths.append((i, name + "="))
                 else:
                     if eq:
                         return denied(tok)
                     for ch in tok[1:]:
-                        if allowed_flags is None or "-" + ch not in allowed_flags:
+                        if ord(ch) >= 128 or allowed_flags is None or "-" + ch not in allowed_flags:
                             return denied(tok)
                 i += 1
                 continue
@@ -155,6 +158,8 @@ def classify_argv(cmd: str, argv: list, allowed_flags: Optional[tuple], arg_kind
                 declared = arg_kinds[pos] if pos < len(arg_kinds) else base
                 kind = "path" if "path" in (base, declared) else "literal"  # built-ins: policy only tightens
         if kind == "path":
+            if len(paths) >= GUARD_MAX_PATHS:
+                return "ERR_EXEC_FLAG_DENIED", "too many path args", [], False
             paths.append((i, ""))
         pos += 1
         i += 1

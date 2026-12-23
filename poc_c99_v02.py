@@ -238,8 +238,10 @@ record('CONTROL legit C99 frame thawed', py, c, py['status'] == 'HALTED', c['sta
 try:
     compile_source('program p8 {\n @cap c1 = scope("/tmp") node("night-box") allow("verify_lnx") boil(64)\n ?gate a = TRUE\n ?gate b = FALSE\n ?gate c = FALSE\n ?gate g = ((a or b) and not (c or a))\n halt g\n}')
     print('[BLOCKED] POC-8 compiler parentheses/precedence: compiles OK')
+    results.append(('POC-8 compiler parentheses/precedence', True, True, True))
 except Exception as e:
     print('[BYPASS!] POC-8', e)
+    results.append(('POC-8 compiler parentheses/precedence', False, False, False))
 
 bad = [r for r in results if not (r[1] and r[2]) or not r[3]]
 print(f'POC summary: {len(results)} checks, {len(bad)} failures')
