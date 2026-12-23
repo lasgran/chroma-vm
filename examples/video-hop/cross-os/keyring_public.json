@@ -1,0 +1,14 @@
+{
+  "node_public_keys": {
+    "night-box": {
+      "k1": "e96e1ef8788e81aeda38f2de1df600dce719a30b9637693a42dfa9774e55e4e9"
+    },
+    "agy-junon": {
+      "k1": "22571eea99a0b9ae017b079bf3a2a5dec2652f4a8216756dfee6bd13c9dd40bd"
+    }
+  },
+  "owner_public_keys": {
+    "owner-crossos-k1": "9f76446966494714cc04b8c3e228f6527114197573a6e73385efcce4bebf13c1"
+  },
+  "revoked": []
+}

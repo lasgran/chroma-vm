@@ -1,0 +1,3508 @@
+{
+ "about": "CHROMA v0.3.6 shared file-type cases (SPEC-CHROMA-v0.3.6). expect=accept means the VM loads the file and runs (any program result); refuse means exit 2 (replay store: exit 3) before running. code is the stable code both VMs print.",
+ "cases": [
+  {
+   "id": "beliefs_root_null",
+   "file": "beliefs",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_int",
+   "file": "beliefs",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_float",
+   "file": "beliefs",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_str",
+   "file": "beliefs",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_list",
+   "file": "beliefs",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_true",
+   "file": "beliefs",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_false",
+   "file": "beliefs",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_zero",
+   "file": "beliefs",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_empty_list",
+   "file": "beliefs",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_empty_str",
+   "file": "beliefs",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "BELIEFS_NOT_OBJECT"
+  },
+  {
+   "id": "beliefs_root_obj",
+   "file": "beliefs",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "beliefs_root_empty_obj",
+   "file": "beliefs",
+   "position": "root",
+   "value": {},
+   "expect": "accept"
+  },
+  {
+   "id": "approval_root_null",
+   "file": "approval",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_int",
+   "file": "approval",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_float",
+   "file": "approval",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_str",
+   "file": "approval",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_list",
+   "file": "approval",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_true",
+   "file": "approval",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_false",
+   "file": "approval",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_zero",
+   "file": "approval",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_empty_list",
+   "file": "approval",
+   "position": "root",
+   "value": [],
+   "expect": "accept"
+  },
+  {
+   "id": "approval_root_empty_str",
+   "file": "approval",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_obj",
+   "file": "approval",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "approval_root_empty_obj",
+   "file": "approval",
+   "position": "root",
+   "value": {},
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_root_null",
+   "file": "keyring",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_int",
+   "file": "keyring",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_float",
+   "file": "keyring",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_str",
+   "file": "keyring",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_list",
+   "file": "keyring",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_true",
+   "file": "keyring",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_false",
+   "file": "keyring",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_zero",
+   "file": "keyring",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_empty_list",
+   "file": "keyring",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_empty_str",
+   "file": "keyring",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "KEYRING_BAD_JSON"
+  },
+  {
+   "id": "keyring_root_obj",
+   "file": "keyring",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE",
+   "note": "legacy flat form whose node map is not an object"
+  },
+  {
+   "id": "keyring_root_empty_obj",
+   "file": "keyring",
+   "position": "root",
+   "value": {},
+   "expect": "accept"
+  },
+  {
+   "id": "policy_root_null",
+   "file": "policy",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_int",
+   "file": "policy",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_float",
+   "file": "policy",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_str",
+   "file": "policy",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_list",
+   "file": "policy",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_true",
+   "file": "policy",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_false",
+   "file": "policy",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_zero",
+   "file": "policy",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_empty_list",
+   "file": "policy",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_empty_str",
+   "file": "policy",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "POLICY_LOAD_ERROR:BAD_JSON"
+  },
+  {
+   "id": "policy_root_obj",
+   "file": "policy",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "refuse",
+   "code_prefix": "POLICY_LOAD_ERROR:BAD_SCHEMA"
+  },
+  {
+   "id": "policy_root_empty_obj",
+   "file": "policy",
+   "position": "root",
+   "value": {},
+   "expect": "refuse",
+   "code_prefix": "POLICY_LOAD_ERROR:BAD_SCHEMA"
+  },
+  {
+   "id": "node_key_root_null",
+   "file": "node_key",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_int",
+   "file": "node_key",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_float",
+   "file": "node_key",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_str",
+   "file": "node_key",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_list",
+   "file": "node_key",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_true",
+   "file": "node_key",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_false",
+   "file": "node_key",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_zero",
+   "file": "node_key",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_empty_list",
+   "file": "node_key",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_empty_str",
+   "file": "node_key",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "NODE_KEY_BAD_JSON"
+  },
+  {
+   "id": "node_key_root_obj",
+   "file": "node_key",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "refuse",
+   "code": "NODE_KEY_INVALID_FIELDS"
+  },
+  {
+   "id": "node_key_root_empty_obj",
+   "file": "node_key",
+   "position": "root",
+   "value": {},
+   "expect": "refuse",
+   "code": "NODE_KEY_INVALID_FIELDS"
+  },
+  {
+   "id": "frame_root_null",
+   "file": "frame",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_int",
+   "file": "frame",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_float",
+   "file": "frame",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_str",
+   "file": "frame",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_list",
+   "file": "frame",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_true",
+   "file": "frame",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_false",
+   "file": "frame",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_zero",
+   "file": "frame",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_empty_list",
+   "file": "frame",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_empty_str",
+   "file": "frame",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "FRAME_NOT_OBJECT"
+  },
+  {
+   "id": "frame_root_obj",
+   "file": "frame",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "refuse",
+   "code_prefix": "FRAME_BAD_FIELD_TYPE"
+  },
+  {
+   "id": "frame_root_empty_obj",
+   "file": "frame",
+   "position": "root",
+   "value": {},
+   "expect": "refuse",
+   "code_prefix": "FRAME_BAD_FIELD_TYPE"
+  },
+  {
+   "id": "s5_root_null",
+   "file": "s5",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_int",
+   "file": "s5",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_float",
+   "file": "s5",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_str",
+   "file": "s5",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_list",
+   "file": "s5",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_true",
+   "file": "s5",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_false",
+   "file": "s5",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_zero",
+   "file": "s5",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_empty_list",
+   "file": "s5",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_empty_str",
+   "file": "s5",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "OWNER_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "s5_root_obj",
+   "file": "s5",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "refuse",
+   "code_prefix": "OWNER_APPROVAL_MISSING_FIELD"
+  },
+  {
+   "id": "s5_root_empty_obj",
+   "file": "s5",
+   "position": "root",
+   "value": {},
+   "expect": "refuse",
+   "code_prefix": "OWNER_APPROVAL_MISSING_FIELD"
+  },
+  {
+   "id": "seen_root_null",
+   "file": "seen",
+   "position": "root",
+   "value": null,
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_int",
+   "file": "seen",
+   "position": "root",
+   "value": 5,
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_float",
+   "file": "seen",
+   "position": "root",
+   "value": 1.5,
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_str",
+   "file": "seen",
+   "position": "root",
+   "value": "str",
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_list",
+   "file": "seen",
+   "position": "root",
+   "value": [
+    1
+   ],
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_true",
+   "file": "seen",
+   "position": "root",
+   "value": true,
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_false",
+   "file": "seen",
+   "position": "root",
+   "value": false,
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_zero",
+   "file": "seen",
+   "position": "root",
+   "value": 0,
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_empty_list",
+   "file": "seen",
+   "position": "root",
+   "value": [],
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_empty_str",
+   "file": "seen",
+   "position": "root",
+   "value": "",
+   "expect": "refuse",
+   "code": "REPLAY_STORE_ERROR:CORRUPT_JSON"
+  },
+  {
+   "id": "seen_root_obj",
+   "file": "seen",
+   "position": "root",
+   "value": {
+    "x": 1
+   },
+   "expect": "refuse",
+   "code_prefix": "REPLAY_STORE_ERROR:BAD_SCHEMA"
+  },
+  {
+   "id": "seen_root_empty_obj",
+   "file": "seen",
+   "position": "root",
+   "value": {},
+   "expect": "refuse",
+   "code_prefix": "REPLAY_STORE_ERROR:BAD_SCHEMA"
+  },
+  {
+   "id": "approval_root_list_of_objects",
+   "file": "approval",
+   "position": "root",
+   "value": [
+    {}
+   ],
+   "expect": "accept"
+  },
+  {
+   "id": "approval_root_list_of_empty_and_obj",
+   "file": "approval",
+   "position": "root",
+   "value": [
+    {},
+    {}
+   ],
+   "expect": "accept"
+  },
+  {
+   "id": "approval_root_list_with_int",
+   "file": "approval",
+   "position": "root",
+   "value": [
+    {},
+    1
+   ],
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "approval_root_list_of_lists",
+   "file": "approval",
+   "position": "root",
+   "value": [
+    []
+   ],
+   "expect": "refuse",
+   "code": "EXEC_APPROVAL_NOT_OBJECT"
+  },
+  {
+   "id": "keyring_node_public_keys_null",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": null,
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_int",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": 5,
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_float",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": 1.5,
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_str",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": "str",
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_list",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": [
+     1
+    ],
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_true",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": true,
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_false",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": false,
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_zero",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": 0,
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_empty_list",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": [],
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_empty_str",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": "",
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_obj",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "x": 1
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_empty_obj",
+   "file": "keyring",
+   "position": "node_public_keys",
+   "doc": {
+    "node_public_keys": {},
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_owner_public_keys_null",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": null,
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_int",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": 5,
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_float",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": 1.5,
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_str",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": "str",
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_list",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": [
+     1
+    ],
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_true",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": true,
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_false",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": false,
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_zero",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": 0,
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_empty_list",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": [],
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_empty_str",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": "",
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_obj",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "x": 1
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_empty_obj",
+   "file": "keyring",
+   "position": "owner_public_keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {},
+    "revoked": []
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_keys_null",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": null
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_int",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": 5
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_float",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": 1.5
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_str",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": "str"
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_list",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": [
+     1
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_true",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": true
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_false",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": false
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_zero",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": 0
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_empty_list",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_empty_str",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": ""
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_obj",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "x": 1
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_empty_obj",
+   "file": "keyring",
+   "position": "keys",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {}
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_revoked_null",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": null
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_int",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": 5
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_float",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": 1.5
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_str",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": "str"
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_list",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     1
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_revoked_true",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": true
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_false",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": false
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_zero",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": 0
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_empty_list",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_revoked_empty_str",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": ""
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_obj",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": {
+     "x": 1
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_revoked_empty_obj",
+   "file": "keyring",
+   "position": "revoked",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": {}
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOKED_LIST"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": null
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": null
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": null
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": null
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": null
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     null
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": 5
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": 5
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": 5
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": 5
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": 5
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     5
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_float",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": 1.5
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_float",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": 1.5
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_float",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": 1.5
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_float",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": 1.5
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_float",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": 1.5
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_float",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     1.5
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": "str"
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "str"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_PUBLIC_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "str"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_PUBLIC_KEY_HEX:owner:owner-k1"
+  },
+  {
+   "id": "keyring_keys_nodemap_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": "str"
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": "str"
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     "str"
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": [
+      1
+     ]
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": [
+       1
+      ]
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": [
+      1
+     ]
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": [
+      1
+     ]
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": [
+       1
+      ]
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     [
+      1
+     ]
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_true",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": true
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_true",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": true
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_true",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": true
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_true",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": true
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_true",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": true
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_true",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     true
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_false",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": false
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_false",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": false
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_false",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": false
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_false",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": false
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_false",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": false
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_false",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     false
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_zero",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": 0
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_zero",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": 0
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_zero",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": 0
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_zero",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": 0
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_zero",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": 0
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_zero",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     0
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_empty_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": []
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_empty_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": []
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_empty_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": []
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_empty_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": []
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_empty_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": []
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_empty_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     []
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_empty_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": ""
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_empty_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": ""
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_PUBLIC_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_empty_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": ""
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_PUBLIC_KEY_HEX:owner:owner-k1"
+  },
+  {
+   "id": "keyring_keys_nodemap_empty_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": ""
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_secret_empty_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": ""
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_empty_str",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     ""
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "x": 1
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": {
+       "x": 1
+      }
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": {
+      "x": 1
+     }
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "x": 1
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:x"
+  },
+  {
+   "id": "keyring_keys_secret_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": {
+       "x": 1
+      }
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     {
+      "x": 1
+     }
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_node_public_keys_nodemap_empty_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {}
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_node_public_keys_entry_empty_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": {}
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_owner_public_keys_entry_empty_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": {}
+    },
+    "revoked": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_keys_nodemap_empty_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {}
+    }
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_keys_secret_empty_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [],
+    "keys": {
+     "night-box": {
+      "k1": {}
+     }
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_revoked_entry_empty_obj",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": [
+     {}
+    ]
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_REVOCATION_ENTRY"
+  },
+  {
+   "id": "keyring_legacy_flat_valid",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": {
+     "k1": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_legacy_flat_empty_inner",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": {}
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_legacy_flat_nodemap_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": 5
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_legacy_flat_nodemap_null",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": null
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_legacy_flat_nodemap_list",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": []
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_FIELD_TYPE"
+  },
+  {
+   "id": "keyring_legacy_flat_secret_int",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": {
+     "k1": 5
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_legacy_flat_secret_badhex",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "night-box": {
+     "k1": "zz"
+    }
+   },
+   "expect": "refuse",
+   "code": "KEYRING_LOAD_ERROR:BAD_LEGACY_KEY_HEX:night-box:k1"
+  },
+  {
+   "id": "keyring_control_valid",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "accept"
+  },
+  {
+   "id": "keyring_node_public_key_space_separated",
+   "file": "keyring",
+   "position": "entry",
+   "doc": {
+    "node_public_keys": {
+     "agy-junon": {
+      "k1": "198584e7dc65c467b5868ef2643e6748bca555ee305ec0c6e93e3b5054e97600"
+     },
+     "night-box": {
+      "k1": "87 d4d0250a776200b521f44277e20f98187f85ec1bcf5309a312a29414ae0832"
+     }
+    },
+    "owner_public_keys": {
+     "owner-k1": "e817206d5ee02b3269cec6a2638f0d997bf766c518e48bf0d2e9abe2cf96a15b"
+    },
+    "revoked": []
+   },
+   "expect": "refuse", "code": "KEYRING_LOAD_ERROR:BAD_PUBLIC_KEY:night-box:k1", "note": "v0.3.8 RT-07: spaces in a public key are refused"
+  }
+ ]
+}

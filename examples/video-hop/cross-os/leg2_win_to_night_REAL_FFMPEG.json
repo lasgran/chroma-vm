@@ -1,0 +1,102 @@
+{
+  "frame_id": "chrm-1798060000040-02d61ba735",
+  "schema": "chroma-freeze-frame/0.3",
+  "program_id": "video_hop_cross_os_v1",
+  "bytecode_sha256": "8090ca15200d451fdd6256cfdbbf58f53e1bbeb16c6f3d2a272c20b6ced80ae8",
+  "bytecode_b64": "Q0hSTQEDCgADAIEAFQAAAHZpZGVvX2hvcF9jcm9zc19vc192MQERAAAAdmlkZW8tdHJpbS1qb2Itb2sBDAAAAHZpZGVvX2pvYl9vawEJAAAAZGlza192ZXRvAScAAABVbmNlcnRhaW4gYmVsaWVmIGJlZm9yZSBCaS1PUyB2aWRlbyBob3ABCQAAAGFneS1qdW5vbgNlAAAAWyJzaGEyNTZzdW0iLCItLSIsIkM6L1VzZXJzL2F0bGFzL0FwcERhdGEvTG9jYWwvVGVtcC9jaHJvbWFfY3Jvc3Nvc193aW5feXdrYnR2X2wvb3JpZ2luYWxzL29yaWcubXA0Il0DZQAAAFsidmlkZW9fcHJvYmUiLCItLSIsIkM6L1VzZXJzL2F0bGFzL0FwcERhdGEvTG9jYWwvVGVtcC9jaHJvbWFfY3Jvc3Nvc193aW5feXdrYnR2X2wvd29yay9jb3B5X2luLm1wNCJdA8MAAABbInZpZGVvX3RyaW0iLCItLSIsIkM6L1VzZXJzL2F0bGFzL0FwcERhdGEvTG9jYWwvVGVtcC9jaHJvbWFfY3Jvc3Nvc193aW5feXdrYnR2X2wvd29yay9jb3B5X2luLm1wNCIsIkM6L1VzZXJzL2F0bGFzL0FwcERhdGEvTG9jYWwvVGVtcC9jaHJvbWFfY3Jvc3Nvc193aW5feXdrYnR2X2wvd29yay9jbGlwX2Nyb3NzX29zLm1wNCIsIjAiLCIyIl0BCQAAAG5pZ2h0LWJveAMTAAAAWyJ2ZXJpZnlfbG54IiwiLS0iXXgAAAB7ImJvaWxfc3RlcHMiOjI1NiwiY21kX2FsbG93bGlzdCI6WyJ2ZXJpZnlfbG54Il0sImZzX3Njb3BlIjpbIi93b3Jrc3BhY2Uvb3JpZ2luYWxzIl0sIm5hbWUiOiJsbnhfcm8iLCJub2RlIjoibmlnaHQtYm94In2rAAAAeyJib2lsX3N0ZXBzIjoyNTYsImNtZF9hbGxvd2xpc3QiOlsic2hhMjU2c3VtIl0sImZzX3Njb3BlIjpbIkM6L1VzZXJzL2F0bGFzL0FwcERhdGEvTG9jYWwvVGVtcC9jaHJvbWFfY3Jvc3Nvc193aW5feXdrYnR2X2wvb3JpZ2luYWxzIl0sIm5hbWUiOiJvcmlnX3JvIiwibm9kZSI6ImFneS1qdW5vbiJ9tQAAAHsiYm9pbF9zdGVwcyI6MjU2LCJjbWRfYWxsb3dsaXN0IjpbInZpZGVvX3Byb2JlIiwidmlkZW9fdHJpbSJdLCJmc19zY29wZSI6WyJDOi9Vc2Vycy9hdGxhcy9BcHBEYXRhL0xvY2FsL1RlbXAvY2hyb21hX2Nyb3Nzb3Nfd2luX3l3a2J0dl9sL3dvcmsiXSwibmFtZSI6Indpbl92aWQiLCJub2RlIjoiYWd5LWp1bm9uIn0BAAAFAAQAB2QZBQETAQAIKCO4C0AfBQITAgAITB24C2QZBQMEAgQDCQoFBAQEDAAAAwAIAA0LABICDQYAEQMADQAABgIAEAQABgEADgUAAAUFBgIADgYAAAUGBgIADgcAAAUHBgEADgUAAAUIBgAAEAgABgAABAEOCQABBQkECf8=",
+  "source_node": "agy-junon",
+  "target_node": "night-box",
+  "pc": 115,
+  "boil_remaining": 221,
+  "hop_count": 1,
+  "stack": [],
+  "regs": {
+    "0": {
+      "color": 0,
+      "kind": "str",
+      "payload": "video-trim-job-ok",
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": "remote"
+    },
+    "1": {
+      "color": 0,
+      "kind": "str",
+      "payload": "video-trim-job-ok",
+      "endorsed": true,
+      "receipt_sha256": "v3:night-box:k1:5803:6500:30fffa0bbb1845c00dd3faf1191e3b2f023bc7810be93459630b1d075598397b8dddf6c10893706352b0eaf4e10cb281a0dab51d1dd79c7ae9e01086df12fb04",
+      "provenance": "remote"
+    },
+    "2": {
+      "color": 2,
+      "kind": "truth3",
+      "payload": 1,
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": ""
+    },
+    "3": {
+      "color": 2,
+      "kind": "truth3",
+      "payload": 0,
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": ""
+    },
+    "4": {
+      "color": 2,
+      "kind": "truth3",
+      "payload": 1,
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": ""
+    },
+    "5": {
+      "color": 0,
+      "kind": "str",
+      "payload": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209  C:/Users/atlas/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/originals/orig.mp4",
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": "exec_output"
+    },
+    "6": {
+      "color": 0,
+      "kind": "str",
+      "payload": "{\"cmd\":\"video_probe\",\"codecs\":[\"h264\",\"aac\"],\"duration_s\":4.0,\"ffprobe_ms\":97.32,\"format_name\":\"mov,mp4,m4a,3gp,3g2,mj2\",\"input_path\":\"C:/Users/atlas/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/work/copy_in.mp4\",\"input_sha256\":\"7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209\",\"size_bytes\":59087,\"streams\":2}",
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": "exec_output"
+    },
+    "7": {
+      "color": 0,
+      "kind": "str",
+      "payload": "{\"cmd\":\"video_trim\",\"ffmpeg_ms\":86.39,\"ffprobe_validate_ms\":58.65,\"input_path\":\"C:/Users/atlas/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/work/copy_in.mp4\",\"input_sha256\":\"7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209\",\"originals_count\":1,\"originals_intact\":true,\"output_duration_s\":2.08,\"output_path\":\"C:/Users/atlas/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/work/clip_cross_os.mp4\",\"output_sha256\":\"3fd9aa31c5e11587be36c6625f5dd4650ea961a5a4ae5d5209a5aec02a86fa02\",\"output_size\":33551,\"output_streams\":2}",
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": "exec_output"
+    },
+    "8": {
+      "color": 0,
+      "kind": "str",
+      "payload": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209  C:/Users/atlas/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/originals/orig.mp4",
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": "exec_output"
+    }
+  },
+  "trace_sha256": "ad7ebb7884523f5be7af7347a811b8107fbc396213f50412547cccca76d80bb5",
+  "timestamp_ms": 1798060000040,
+  "reason": "HOP:agy-junon->night-box",
+  "actions": {
+    "sha256sum": 2,
+    "video_probe": 1,
+    "video_trim": 1
+  },
+  "content_sha256": "29cecf24315eaa9b7b87a4e24e9f027bb8bb6121c5d742bdcacbd085b62ede65",
+  "node_sig": {
+    "alg": "ed25519",
+    "node_id": "agy-junon",
+    "key_id": "k1",
+    "sig": "2f0b29aec8aba128feb04bb5dbe04236b6c650408abbe788902824320f2a677ccc69048bd309bccdbb9b3b8e615df8a0bddae4c2d9fe3e4501b0a3943276b809"
+  }
+}

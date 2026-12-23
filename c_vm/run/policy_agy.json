@@ -1,0 +1,28 @@
+{
+  "schema": "chroma-node-policy/0.3",
+  "node_id": "agy-junon",
+  "default": "deny",
+  "max_boil_steps": 512,
+  "allowed_commands": {
+    "verify_win": {
+      "arg_validators": [
+        "sync_token"
+      ],
+      "allow_owner_approval": true,
+      "arg_provenances": [
+        [
+          "const_data",
+          "remote"
+        ]
+      ]
+    }
+  },
+  "allowed_fs_scopes": [
+    "C:/Users/example/Desktop/night-agy-bridge"
+  ],
+  "allowed_hop_targets": [
+    "night-box",
+    "agy-junon"
+  ],
+  "allow_remember": true
+}

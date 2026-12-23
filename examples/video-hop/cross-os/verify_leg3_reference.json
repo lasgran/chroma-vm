@@ -1,0 +1,91 @@
+{
+  "program_id": "video_hop_cross_os_v1",
+  "bytecode_sha256": "8090ca15200d451fdd6256cfdbbf58f53e1bbeb16c6f3d2a272c20b6ced80ae8",
+  "now_ms_leg1": 1798060000000,
+  "now_ms_leg2": 1798060000040,
+  "now_ms_leg3": 1798060000090,
+  "leg1_frame_id": "chrm-1798060000000-98ac08611d",
+  "leg1_content_sha256": "f178c2ef4284fe938cab37e728ed81ba8cad7076c8fef1b219cd6a5918b1ad5a",
+  "leg2_frame_id": "chrm-1798060000040-02d61ba735",
+  "leg2_content_sha256": "29cecf24315eaa9b7b87a4e24e9f027bb8bb6121c5d742bdcacbd085b62ede65",
+  "leg2_actions": {
+    "sha256sum": 2,
+    "video_probe": 1,
+    "video_trim": 1
+  },
+  "win11_orig_sha256_before": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209",
+  "win11_orig_sha256_after": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209",
+  "win11_clip_sha256": "3fd9aa31c5e11587be36c6625f5dd4650ea961a5a4ae5d5209a5aec02a86fa02",
+  "win11_audit_log": [
+    {
+      "cmd": "sha256sum",
+      "path": "C:/Users/example/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/originals/orig.mp4",
+      "sha256": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209",
+      "size": 59087
+    },
+    {
+      "cmd": "video_probe",
+      "input_path": "C:/Users/example/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/work/copy_in.mp4",
+      "input_sha256": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209",
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration_s": 4.0,
+      "size_bytes": 59087,
+      "streams": 2,
+      "codecs": [
+        "h264",
+        "aac"
+      ],
+      "ffprobe_ms": 97.32
+    },
+    {
+      "cmd": "video_trim",
+      "input_path": "C:/Users/example/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/work/copy_in.mp4",
+      "input_sha256": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209",
+      "output_path": "C:/Users/example/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/work/clip_cross_os.mp4",
+      "output_sha256": "3fd9aa31c5e11587be36c6625f5dd4650ea961a5a4ae5d5209a5aec02a86fa02",
+      "output_size": 33551,
+      "output_duration_s": 2.08,
+      "output_streams": 2,
+      "originals_intact": true,
+      "originals_count": 1,
+      "ffmpeg_ms": 86.39,
+      "ffprobe_validate_ms": 58.65
+    },
+    {
+      "cmd": "sha256sum",
+      "path": "C:/Users/example/AppData/Local/Temp/chroma_crossos_win_ywkbtv_l/originals/orig.mp4",
+      "sha256": "7467b511044580d0775690f4bed7472f7990fafc673d94fe431f62045a176209",
+      "size": 59087
+    }
+  ],
+  "leg3_cli_public_keyring_only": {
+    "rc": 0,
+    "status": "HALTED",
+    "pc": 129,
+    "boil_remaining": 215,
+    "state_sha256": "8e0b9114fa7f9e935b92a04b680326c4446e987b63356c56916cb15ed870122c",
+    "return_value": {
+      "color": 0,
+      "kind": "str",
+      "payload": "ok:night-box:verify_lnx(--,video-trim-job-ok)",
+      "endorsed": false,
+      "receipt_sha256": "",
+      "provenance": "exec_output"
+    },
+    "exec_log": [
+      {
+        "node": "night-box",
+        "cap": "lnx_ro",
+        "argv": [
+          "verify_lnx",
+          "--",
+          "video-trim-job-ok"
+        ]
+      }
+    ]
+  },
+  "leg3_replay_check": {
+    "rc": 3,
+    "raised_msg": "FRAME_REPLAY_DETECTED:chrm-1798060000040-02d61ba735"
+  }
+}

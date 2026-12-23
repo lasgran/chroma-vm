@@ -1,0 +1,27 @@
+{
+  "schema": "chroma-node-policy/0.3",
+  "node_id": "night-box",
+  "default": "deny",
+  "max_boil_steps": 512,
+  "allowed_commands": {
+    "verify_lnx": {
+      "arg_validators": [
+        "exec_result_chain"
+      ],
+      "allow_owner_approval": true,
+      "arg_provenances": [
+        [
+          "exec_output"
+        ]
+      ]
+    }
+  },
+  "allowed_fs_scopes": [
+    "/srv/chroma"
+  ],
+  "allowed_hop_targets": [
+    "agy-junon",
+    "night-box"
+  ],
+  "allow_remember": true
+}

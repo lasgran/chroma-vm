@@ -1,0 +1,36 @@
+{
+  "schema": "chroma-node-policy/0.3.8",
+  "node_id": "night-box",
+  "default": "deny",
+  "allowed_commands": {
+    "sha256sum": {
+      "arg_validators": [
+        "owner_only"
+      ],
+      "max_args": 2,
+      "allow_owner_approval": true
+    },
+    "verify_lnx": {
+      "arg_validators": [
+        "identifier"
+      ],
+      "arg_provenances": [
+        [
+          "const_data",
+          "remote",
+          "exec_output"
+        ]
+      ],
+      "max_args": 2,
+      "allow_owner_approval": true
+    }
+  },
+  "allowed_fs_scopes": [
+    "/workspace/originals"
+  ],
+  "allowed_hop_targets": [
+    "agy-junon"
+  ],
+  "allow_remember": false,
+  "max_boil_steps": 512
+}
