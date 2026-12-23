@@ -107,7 +107,7 @@ The full suite in step 3 takes several minutes (the unittest suite alone is abou
 | `orig.mp4`, `clip_cross_os.mp4` | Original (4.0 s) and trimmed clip (2.08 s, h264 + aac) |
 
 The signed frame and its bytecode contain the absolute temporary paths of the Windows host where the
-trim ran, and `policy_night_leg3.json` names the Linux scope directory (a `/workspace/...` path) that the signed bytecode
+trim ran, and `policy_night_leg3.json` names the Linux scope directory (an absolute path under the local workspace root) that the signed bytecode
 declares (changing it makes the thaw trap). They are part of the signed content and are kept unchanged so the signature and content hash
 still verify.
 
